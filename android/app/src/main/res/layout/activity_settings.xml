@@ -227,8 +227,8 @@
                     android:layout_marginRight="8dp"
                     android:layout_weight="1"
                     android:text="Koyu"
-                    android:textColor="#F0F6FC"
-                    android:textSize="15sp"
+                    android:textColor="#E6EDF3"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <Button
@@ -238,8 +238,8 @@
                     android:layout_marginRight="8dp"
                     android:layout_weight="1"
                     android:text="AMOLED"
-                    android:textColor="#F0F6FC"
-                    android:textSize="15sp"
+                    android:textColor="#E6EDF3"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <Button
@@ -250,7 +250,7 @@
                     android:layout_weight="1"
                     android:text="Gece Mavisi"
                     android:textColor="#64FFDA"
-                    android:textSize="15sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <Button
@@ -260,7 +260,57 @@
                     android:layout_weight="1"
                     android:text="Kızıl"
                     android:textColor="#FF6B6B"
-                    android:textSize="15sp"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnThemeEmerald"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:text="Zümrüt"
+                    android:textColor="#34D399"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnThemePurple"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:text="Mor"
+                    android:textColor="#C084FC"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnThemeAmber"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_weight="1"
+                    android:text="Amber"
+                    android:textColor="#FBBF24"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnThemeIce"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="Buz Mavisi"
+                    android:textColor="#38BDF8"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>

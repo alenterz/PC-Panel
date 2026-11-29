@@ -13,12 +13,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingLeft="22dp"
-        android:paddingTop="14dp"
-        android:paddingRight="22dp"
-        android:paddingBottom="16dp">
+        android:paddingLeft="18dp"
+        android:paddingTop="12dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="14dp">
 
-        <!-- Üst Bölüm: Büyük Saat:Saniye | Tarih + Pil ve Kilitle Butonu -->
+        <!-- Üst Bölüm: Büyük Saat:Saniye | Tarih + Büyük Pil ve Kontrol Butonları -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -33,27 +33,27 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:text="--:--"
-                android:textColor="#F0F6FC"
-                android:textSize="64sp"
+                android:textColor="#E6EDF3"
+                android:textSize="50sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvTimeSec"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="3dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginLeft="2dp"
+                android:layout_marginTop="8dp"
                 android:text=":--"
                 android:textColor="#58697F"
-                android:textSize="36sp"
+                android:textSize="26sp"
                 android:textStyle="bold" />
 
             <View
                 android:layout_width="1dp"
-                android:layout_height="44dp"
-                android:layout_marginLeft="18dp"
-                android:layout_marginRight="18dp"
-                android:background="#1E2B3C" />
+                android:layout_height="38dp"
+                android:layout_marginLeft="14dp"
+                android:layout_marginRight="14dp"
+                android:background="#1E2733" />
 
             <TextView
                 android:id="@+id/tvDate"
@@ -63,34 +63,59 @@
                 android:ellipsize="end"
                 android:singleLine="true"
                 android:text="--"
-                android:textColor="#B0C0D4"
-                android:textSize="21sp"
+                android:textColor="#7D8A99"
+                android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvBattery"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginRight="12dp"
+                android:layout_height="58dp"
+                android:layout_marginRight="10dp"
                 android:background="@drawable/card_bg"
+                android:gravity="center"
                 android:paddingLeft="18dp"
-                android:paddingTop="12dp"
                 android:paddingRight="18dp"
-                android:paddingBottom="12dp"
                 android:text="Pil --%"
                 android:textColor="#3FB950"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
             <Button
+                android:id="@+id/btnTvDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="58dp"
+                android:layout_marginRight="8dp"
+                android:background="@drawable/card_bg"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="TV'ye Aktar"
+                android:textColor="#7D8A99"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnPcDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="58dp"
+                android:layout_marginRight="8dp"
+                android:background="@drawable/card_bg"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="PC'ye Aktar"
+                android:textColor="#2DD4BF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <Button
                 android:id="@+id/btnLock"
                 android:layout_width="wrap_content"
-                android:layout_height="52dp"
+                android:layout_height="58dp"
                 android:background="@drawable/card_bg"
-                android:paddingLeft="22dp"
-                android:paddingRight="22dp"
+                android:paddingLeft="20dp"
+                android:paddingRight="20dp"
                 android:text="Tableti Kilitle"
-                android:textColor="#F0F6FC"
+                android:textColor="#E6EDF3"
                 android:textSize="18sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -99,183 +124,522 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#1A2433" />
+            android:background="#1E2733" />
 
-        <!-- Orta Bölüm: 4 Dairesel Halkalı Kart (daha kompakt) -->
-        <LinearLayout
+        <!-- Yana Kaydırılabilir 2 Sayfalı Ana İçerik -->
+        <com.pcpanel.app.HorizontalPagerView
+            android:id="@+id/mainPager"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="20dp"
-            android:layout_weight="1"
-            android:orientation="horizontal">
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_weight="1">
 
-            <!-- CPU Kartı -->
             <LinearLayout
-                android:id="@+id/cardCpu"
-                android:layout_width="0dp"
+                android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:layout_marginRight="8dp"
-                android:layout_weight="1"
-                android:background="@drawable/card_bg"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:orientation="horizontal">
 
-                <com.pcpanel.app.CircularRingView
-                    android:id="@+id/ringCpu"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
+                <!-- SAYFA 1: Sol 2x2 Metrik Kartları + Sağ Hi-Fi SES Kartı -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center_vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:orientation="horizontal">
 
-                    <com.pcpanel.app.MetricIconView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginRight="10dp"
-                        android:tag="cpu" />
+            <!-- SOL: 2x2 Metrik Kartları (ekranın tam yarısı) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginRight="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="C P U"
-                        android:textColor="#B0C0D4"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
+                <!-- Üst Satır: CPU & GPU -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardCpu"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_bg"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <com.pcpanel.app.CircularRingView
+                            android:id="@+id/ringCpu"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.pcpanel.app.MetricIconView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_marginRight="6dp"
+                                android:tag="cpu" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="C P U"
+                                android:textColor="#7D8A99"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardGpu"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_bg"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <com.pcpanel.app.CircularRingView
+                            android:id="@+id/ringGpu"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.pcpanel.app.MetricIconView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_marginRight="6dp"
+                                android:tag="gpu" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="G P U"
+                                android:textColor="#7D8A99"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Alt Satır: RAM & DİSK -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/cardRam"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginRight="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_bg"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <com.pcpanel.app.CircularRingView
+                            android:id="@+id/ringRam"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.pcpanel.app.MetricIconView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_marginRight="6dp"
+                                android:tag="ram" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="R A M"
+                                android:textColor="#7D8A99"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/cardDisk"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/card_bg"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <com.pcpanel.app.CircularRingView
+                            android:id="@+id/ringDisk"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <com.pcpanel.app.MetricIconView
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:layout_marginRight="6dp"
+                                android:tag="disk" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="D İ S K"
+                                android:textColor="#7D8A99"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- GPU Kartı -->
+            <!-- SAĞ: HI-FI SES KARTI -->
             <LinearLayout
-                android:id="@+id/cardGpu"
+                android:id="@+id/cardAudio"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
                 android:layout_weight="1"
                 android:background="@drawable/card_bg"
-                android:gravity="center"
                 android:orientation="vertical"
-                android:padding="12dp">
+                android:paddingLeft="18dp"
+                android:paddingTop="24dp"
+                android:paddingRight="18dp"
+                android:paddingBottom="16dp">
 
-                <com.pcpanel.app.CircularRingView
-                    android:id="@+id/ringGpu"
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
+                <!-- 1. ÇIKIŞ CİHAZI SATIRI -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:id="@+id/cardAudioOutput"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:clickable="true"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="14dp">
 
-                    <com.pcpanel.app.MetricIconView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginRight="10dp"
-                        android:tag="gpu" />
+                    <com.pcpanel.app.AudioIconView
+                        android:id="@+id/iconAudioOutput"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginRight="10dp" />
+
+                    <TextView
+                        android:id="@+id/tvAudioOutBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="8dp"
+                        android:text="Ç I K I Ş"
+                        android:textColor="#2DD4BF"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvAudioOutputName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:singleLine="true"
+                        android:text="Çıkış cihazı yok"
+                        android:textColor="#7D8A99"
+                        android:textSize="15sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="G P U"
-                        android:textColor="#B0C0D4"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
+                        android:layout_marginLeft="8dp"
+                        android:text="▾"
+                        android:textColor="#7D8A99"
+                        android:textSize="16sp" />
                 </LinearLayout>
-            </LinearLayout>
 
-            <!-- RAM Kartı -->
-            <LinearLayout
-                android:id="@+id/cardRam"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="4dp"
-                android:layout_marginRight="4dp"
-                android:layout_weight="1"
-                android:background="@drawable/card_bg"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#1E2733" />
 
-                <com.pcpanel.app.CircularRingView
-                    android:id="@+id/ringRam"
+                <!-- Üst esnek boşluk: ses satırını biraz yukarıda tutar -->
+                <View
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_weight="1" />
+                    android:layout_weight="0.12" />
 
+                <!-- 2. HOPARLÖR DÜĞMESİ + SES ÇUBUĞU + DEĞER GÖSTERGESİ -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <com.pcpanel.app.MetricIconView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginRight="10dp"
-                        android:tag="ram" />
+                    <com.pcpanel.app.SpeakerMuteButton
+                        android:id="@+id/btnSpeakerMute"
+                        android:layout_width="46dp"
+                        android:layout_height="46dp"
+                        android:layout_marginRight="10dp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <com.pcpanel.app.VolumeBarView
+                        android:id="@+id/volumeBar"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:layout_width="68dp"
                         android:layout_height="wrap_content"
-                        android:text="R A M"
-                        android:textColor="#B0C0D4"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
+                        android:layout_marginLeft="8dp"
+                        android:gravity="right|center_vertical"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/layoutVolumeReadout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvVolumeValue"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:alpha="0.85"
+                                android:fontFamily="monospace"
+                                android:text="64"
+                                android:textColor="#E6EDF3"
+                                android:textSize="30sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="2dp"
+                                android:layout_marginBottom="3dp"
+                                android:fontFamily="monospace"
+                                android:text="%"
+                                android:textColor="#7D8A99"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvVolumeMuted"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="S E S S İ Z"
+                            android:textColor="#4B5563"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+                    </LinearLayout>
                 </LinearLayout>
-            </LinearLayout>
 
-            <!-- DİSK Kartı -->
-            <LinearLayout
-                android:id="@+id/cardDisk"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginLeft="8dp"
-                android:layout_weight="1"
-                android:background="@drawable/card_bg"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:padding="12dp">
-
-                <com.pcpanel.app.CircularRingView
-                    android:id="@+id/ringDisk"
+                <!-- Ara bölüm: Medya küçük resmi + kaynak + başlık + kanal/sanatçı -->
+                <LinearLayout
+                    android:id="@+id/layoutMediaInfo"
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_weight="1" />
+                    android:layout_weight="0.58"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp">
 
+                    <ImageView
+                        android:id="@+id/ivMediaThumb"
+                        android:layout_width="86dp"
+                        android:layout_height="86dp"
+                        android:layout_marginRight="14dp"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutMediaText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvMediaSource"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="2dp"
+                            android:ellipsize="end"
+                            android:gravity="left"
+                            android:singleLine="true"
+                            android:text=""
+                            android:textColor="#2DD4BF"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:visibility="gone" />
+
+                        <TextView
+                            android:id="@+id/tvMediaTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:gravity="center"
+                            android:maxLines="2"
+                            android:text="Medya yok"
+                            android:textColor="#E6EDF3"
+                            android:textSize="21sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvMediaArtist"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="end"
+                            android:gravity="center"
+                            android:singleLine="true"
+                            android:text=""
+                            android:textColor="#94A3B8"
+                            android:textSize="16sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Medya İlerleme Çubuğu ve Süre -->
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:id="@+id/layoutMediaProgress"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginBottom="8dp"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <com.pcpanel.app.MetricIconView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginRight="10dp"
-                        android:tag="disk" />
+                    android:orientation="horizontal"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
+                    android:visibility="gone">
 
                     <TextView
+                        android:id="@+id/tvMediaPos"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="D İ S K"
-                        android:textColor="#B0C0D4"
-                        android:textSize="19sp"
-                        android:textStyle="bold" />
+                        android:layout_marginRight="8dp"
+                        android:text="0:00"
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp" />
+
+                    <ProgressBar
+                        android:id="@+id/pbMediaProgress"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="4dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0" />
+
+                    <TextView
+                        android:id="@+id/tvMediaDur"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:text="0:00"
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- 3. MEDYA DÜĞMELERİ (82dp - 108dp - 82dp) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingBottom="4dp">
+
+                    <com.pcpanel.app.MediaControlButton
+                        android:id="@+id/btnMediaPrev"
+                        android:layout_width="82dp"
+                        android:layout_height="82dp"
+                        android:layout_marginRight="26dp"
+                        android:tag="prev" />
+
+                    <com.pcpanel.app.MediaControlButton
+                        android:id="@+id/btnMediaPlayPause"
+                        android:layout_width="108dp"
+                        android:layout_height="108dp"
+                        android:tag="play_pause" />
+
+                    <com.pcpanel.app.MediaControlButton
+                        android:id="@+id/btnMediaNext"
+                        android:layout_width="82dp"
+                        android:layout_height="82dp"
+                        android:layout_marginLeft="26dp"
+                        android:tag="next" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
+
+                <!-- SAYFA 2: Büyük Uygulama ve Oyun Kartları -->
+                <ScrollView
+                    android:id="@+id/scrollAppsPage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/appsPageContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="4dp" />
+                </ScrollView>
+
+                <!-- SAYFA 3: Kısayollar (Shortcuts) -->
+                <ScrollView
+                    android:id="@+id/scrollShortcutsPage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/shortcutsPageContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="4dp" />
+                </ScrollView>
+            </LinearLayout>
+        </com.pcpanel.app.HorizontalPagerView>
 
         <!-- Alt Durum Çubuğu -->
         <LinearLayout
@@ -285,57 +649,166 @@
             android:background="@drawable/card_bg"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingLeft="18dp"
-            android:paddingTop="12dp"
-            android:paddingRight="18dp"
-            android:paddingBottom="12dp">
+            android:paddingLeft="16dp"
+            android:paddingTop="10dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="10dp">
 
             <View
                 android:id="@+id/viewStatusDot"
-                android:layout_width="12dp"
-                android:layout_height="12dp"
+                android:layout_width="11dp"
+                android:layout_height="11dp"
                 android:background="@drawable/status_dot_ok" />
 
             <View
                 android:layout_width="1dp"
-                android:layout_height="20dp"
-                android:layout_marginLeft="14dp"
-                android:layout_marginRight="14dp"
-                android:background="#1E2B3C" />
+                android:layout_height="18dp"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:background="#1E2733" />
 
             <TextView
                 android:id="@+id/tvStatus"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:ellipsize="end"
+                android:singleLine="true"
                 android:text="P C   B A Ğ L I"
-                android:textColor="#E2E8F0"
-                android:textSize="15sp"
+                android:textColor="#E6EDF3"
+                android:textSize="14sp"
                 android:textStyle="bold" />
+
+            <!-- Sayfa Göstergesi -->
+            <LinearLayout
+                android:id="@+id/layoutPageDots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="18dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/dotPage0"
+                    android:layout_width="22dp"
+                    android:layout_height="7dp"
+                    android:layout_marginRight="6dp" />
+
+                <View
+                    android:id="@+id/dotPage1"
+                    android:layout_width="8dp"
+                    android:layout_height="7dp"
+                    android:layout_marginRight="6dp" />
+
+                <View
+                    android:id="@+id/dotPage2"
+                    android:layout_width="8dp"
+                    android:layout_height="7dp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvNet"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="↓ 0 KB/s   ↑ 0 KB/s"
-                android:textColor="#8B949E"
-                android:textSize="14sp" />
+                android:textColor="#7D8A99"
+                android:textSize="13sp" />
 
             <View
                 android:layout_width="1dp"
-                android:layout_height="20dp"
-                android:layout_marginLeft="16dp"
-                android:layout_marginRight="16dp"
-                android:background="#1E2B3C" />
+                android:layout_height="18dp"
+                android:layout_marginLeft="14dp"
+                android:layout_marginRight="14dp"
+                android:background="#1E2733" />
 
             <TextView
                 android:id="@+id/tvLastUpdate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Son Güncelleme: --:--:--"
-                android:textColor="#8B949E"
-                android:textSize="14sp" />
+                android:text="Son: --:--:--"
+                android:textColor="#7D8A99"
+                android:textSize="13sp" />
         </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2./3. Sayfada İşlem Sonrası Ana Sayfaya Otomatik Dönüş Kartı -->
+    <LinearLayout
+        android:id="@+id/layoutAutoReturnBanner"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="48dp"
+        android:background="@drawable/card_bg"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="10dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/viewAutoReturnDot"
+                android:layout_width="9dp"
+                android:layout_height="9dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/status_dot_ok" />
+
+            <TextView
+                android:id="@+id/tvAutoReturnText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="16dp"
+                android:text="Ana sayfaya dönülüyor • 10 sn"
+                android:textColor="#E6EDF3"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAutoReturnNow"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginRight="8dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="Hemen Geç"
+                android:textAllCaps="false"
+                android:textColor="#080C12"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnAutoReturnStay"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:paddingLeft="14dp"
+                android:paddingRight="14dp"
+                android:text="Kal"
+                android:textAllCaps="false"
+                android:textColor="#E6EDF3"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/pbAutoReturn"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginTop="8dp"
+            android:max="1000"
+            android:progress="1000"
+            android:progressDrawable="@drawable/progress_cpu" />
     </LinearLayout>
 
     <!-- Veri Yok / Eski Veri Uyarı Katmanı -->
@@ -375,6 +848,20 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
     </LinearLayout>
+
+    <!-- Sağdan Kayarak Gelen 360dp Ses Çıkış Cihazı Seçim Paneli -->
+    <com.pcpanel.app.AudioOutputPanel
+        android:id="@+id/audioOutputPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- Sağdan Kayarak Gelen Uygulama ve Oyun Başlatıcı Paneli -->
+    <com.pcpanel.app.AppLauncherPanel
+        android:id="@+id/appLauncherPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
 
     <!-- Device Admin yoksa UYKU durumunda gösterilen tam siyah karartma katmanı -->
     <View

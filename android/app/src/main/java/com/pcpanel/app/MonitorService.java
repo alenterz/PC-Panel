@@ -31,15 +31,21 @@ public class MonitorService extends Service {
     public static final String EXTRA_STATE = "state";
     public static final int STATE_SLEEP = 0;
     public static final int STATE_ACTIVE = 1;
+    public static volatile int lastKnownState = STATE_SLEEP;
 
     private static final int NOTIFICATION_ID = 101;
     private static final long CHECK_INTERVAL_MS = 1000L;
     private static final long FRESH_THRESHOLD_MS = 5000L;
     private static final String DATA_RELATIVE_PATH = "pcpanel/data.json";
+    private static final String DATA_TMP_RELATIVE_PATH = "pcpanel/data.json.wifi.tmp";
 
     private Handler handler;
     private File dataFile;
+    private File dataTmpFile;
     private PowerManager.WakeLock wakeLock;
+    private PowerManager.WakeLock partialWakeLock;
+    private volatile boolean wifiSyncRunning = false;
+    private Thread wifiSyncThread;
     private DevicePolicyManager dpm;
     private ComponentName adminComponent;
 
@@ -47,6 +53,8 @@ public class MonitorService extends Service {
     private int currentState = STATE_SLEEP;
     private int freshStreakSec = 0;
     private int staleStreakSec = 0;
+    private long lastSeenTs = 0L;
+    private long lastTsChangeMs = 0L;
 
     private final Runnable checkRunnable = new Runnable() {
         @Override
@@ -61,10 +69,13 @@ public class MonitorService extends Service {
         super.onCreate();
         handler = new Handler(Looper.getMainLooper());
         dataFile = new File(Environment.getExternalStorageDirectory(), DATA_RELATIVE_PATH);
+        dataTmpFile = new File(Environment.getExternalStorageDirectory(), DATA_TMP_RELATIVE_PATH);
         dpm = (DevicePolicyManager) getSystemService(Context.DEVICE_POLICY_SERVICE);
         adminComponent = new ComponentName(this, PcAdminReceiver.class);
 
         startForegroundNotification();
+        acquirePartialWakeLock();
+        startWifiSyncLoop();
         handler.post(checkRunnable);
     }
 
@@ -77,10 +88,44 @@ public class MonitorService extends Service {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        wifiSyncRunning = false;
+        if (wifiSyncThread != null) {
+            wifiSyncThread.interrupt();
+        }
         if (handler != null) {
             handler.removeCallbacks(checkRunnable);
         }
         releaseWakeLock();
+        releasePartialWakeLock();
+    }
+
+    private void startWifiSyncLoop() {
+        wifiSyncRunning = true;
+        wifiSyncThread = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (wifiSyncRunning) {
+                    long t0 = System.currentTimeMillis();
+                    boolean ok = false;
+                    try {
+                        ok = NetTransport.fetchDataAndSyncFiles(MonitorService.this, dataFile, dataTmpFile);
+                    } catch (Exception ignored) {
+                    }
+                    long elapsed = System.currentTimeMillis() - t0;
+                    long interval = (currentState == STATE_ACTIVE) ? 1000L : (ok ? 1000L : 5000L);
+                    long waitMs = Math.max(150L, interval - elapsed);
+                    try {
+                        Thread.sleep(waitMs);
+                    } catch (InterruptedException e) {
+                        if (!wifiSyncRunning) {
+                            break;
+                        }
+                    }
+                }
+            }
+        });
+        wifiSyncThread.setDaemon(true);
+        wifiSyncThread.start();
     }
 
     @Override
@@ -159,7 +204,6 @@ public class MonitorService extends Service {
             return DataStatus.STALE;
         }
 
-        long ageMs = System.currentTimeMillis() - dataFile.lastModified();
         String content = readFileContent(dataFile);
         if (content == null || content.length() == 0) {
             return DataStatus.STALE;
@@ -170,8 +214,22 @@ public class MonitorService extends Service {
             if ("off".equalsIgnoreCase(obj.optString("state", ""))) {
                 return DataStatus.OFF;
             }
-            // Dosya son 5 saniye içinde güncellenmiş olmalı
-            if (ageMs <= FRESH_THRESHOLD_MS && obj.optLong("ts", 0L) > 0L) {
+            long ts = obj.optLong("ts", 0L);
+            if (ts <= 0L) {
+                return DataStatus.STALE;
+            }
+            long nowMs = System.currentTimeMillis();
+            if (lastSeenTs <= 0L) {
+                // İlk okumada sadece başlangıç ts değerini kaydet; eski dosyayı taze sanma
+                lastSeenTs = ts;
+                return DataStatus.STALE;
+            }
+            if (ts != lastSeenTs) {
+                lastSeenTs = ts;
+                lastTsChangeMs = nowMs;
+            }
+            // PC-tablet saat farkından bağımsız olarak ts değeri son 5 sn içinde ilerlemiş olmalı
+            if (lastTsChangeMs > 0L && (nowMs - lastTsChangeMs) <= FRESH_THRESHOLD_MS) {
                 return DataStatus.FRESH;
             }
         } catch (Exception e) {
@@ -183,6 +241,7 @@ public class MonitorService extends Service {
     @SuppressWarnings("deprecation")
     private void transitionToActive() {
         currentState = STATE_ACTIVE;
+        lastKnownState = STATE_ACTIVE;
         freshStreakSec = 0;
         staleStreakSec = 0;
 
@@ -193,7 +252,8 @@ public class MonitorService extends Service {
         Intent activityIntent = new Intent(this, MainActivity.class);
         activityIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_SINGLE_TOP
-                | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         startActivity(activityIntent);
 
         broadcastState(STATE_ACTIVE);
@@ -201,16 +261,22 @@ public class MonitorService extends Service {
 
     private void transitionToSleep() {
         currentState = STATE_SLEEP;
+        lastKnownState = STATE_SLEEP;
         freshStreakSec = 0;
         staleStreakSec = 0;
 
         releaseWakeLock();
         broadcastState(STATE_SLEEP);
 
-        // Cihaz Yöneticisi izni verilmişse ekranı kilitle; Activity finish() olmaz
-        if (dpm != null && dpm.isAdminActive(adminComponent)) {
-            dpm.lockNow();
-        }
+        // MainActivity arka plana çekilip bayrakları temizledikten sonra ekranı kilitle
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (currentState == STATE_SLEEP && dpm != null && dpm.isAdminActive(adminComponent)) {
+                    dpm.lockNow();
+                }
+            }
+        }, 250L);
     }
 
     private void broadcastState(int state) {
@@ -240,6 +306,26 @@ public class MonitorService extends Service {
         if (wakeLock != null && wakeLock.isHeld()) {
             try {
                 wakeLock.release();
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private void acquirePartialWakeLock() {
+        if (partialWakeLock != null && partialWakeLock.isHeld()) {
+            return;
+        }
+        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        if (pm != null) {
+            partialWakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PCPanel:CpuMonitor");
+            partialWakeLock.acquire();
+        }
+    }
+
+    private void releasePartialWakeLock() {
+        if (partialWakeLock != null && partialWakeLock.isHeld()) {
+            try {
+                partialWakeLock.release();
             } catch (Exception ignored) {
             }
         }

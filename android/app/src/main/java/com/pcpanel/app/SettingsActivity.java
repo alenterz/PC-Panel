@@ -31,6 +31,10 @@ public class SettingsActivity extends Activity {
     private Button btnThemeAmoled;
     private Button btnThemeMidnight;
     private Button btnThemeCrimson;
+    private Button btnThemeEmerald;
+    private Button btnThemePurple;
+    private Button btnThemeAmber;
+    private Button btnThemeIce;
 
     private DevicePolicyManager dpm;
     private ComponentName adminComponent;
@@ -55,6 +59,10 @@ public class SettingsActivity extends Activity {
         btnThemeAmoled = (Button) findViewById(R.id.btnThemeAmoled);
         btnThemeMidnight = (Button) findViewById(R.id.btnThemeMidnight);
         btnThemeCrimson = (Button) findViewById(R.id.btnThemeCrimson);
+        btnThemeEmerald = (Button) findViewById(R.id.btnThemeEmerald);
+        btnThemePurple = (Button) findViewById(R.id.btnThemePurple);
+        btnThemeAmber = (Button) findViewById(R.id.btnThemeAmber);
+        btnThemeIce = (Button) findViewById(R.id.btnThemeIce);
 
         Button btnSleepMinus = (Button) findViewById(R.id.btnSleepMinus);
         Button btnSleepPlus = (Button) findViewById(R.id.btnSleepPlus);
@@ -160,6 +168,14 @@ public class SettingsActivity extends Activity {
                     id = Prefs.THEME_MIDNIGHT;
                 } else if (v == btnThemeCrimson) {
                     id = Prefs.THEME_CRIMSON;
+                } else if (v == btnThemeEmerald) {
+                    id = Prefs.THEME_EMERALD;
+                } else if (v == btnThemePurple) {
+                    id = Prefs.THEME_PURPLE;
+                } else if (v == btnThemeAmber) {
+                    id = Prefs.THEME_AMBER;
+                } else if (v == btnThemeIce) {
+                    id = Prefs.THEME_ICE;
                 }
                 Prefs.setThemeId(SettingsActivity.this, id);
                 refreshThemeButtons();
@@ -169,15 +185,23 @@ public class SettingsActivity extends Activity {
         btnThemeAmoled.setOnClickListener(themeListener);
         btnThemeMidnight.setOnClickListener(themeListener);
         btnThemeCrimson.setOnClickListener(themeListener);
+        btnThemeEmerald.setOnClickListener(themeListener);
+        btnThemePurple.setOnClickListener(themeListener);
+        btnThemeAmber.setOnClickListener(themeListener);
+        btnThemeIce.setOnClickListener(themeListener);
         refreshThemeButtons();
     }
 
     private void refreshThemeButtons() {
         int current = Prefs.getThemeId(this);
-        styleThemeButton(btnThemeDark, "#0D1117", "#58A6FF", current == Prefs.THEME_DARK);
-        styleThemeButton(btnThemeAmoled, "#000000", "#58A6FF", current == Prefs.THEME_AMOLED);
-        styleThemeButton(btnThemeMidnight, "#0A1628", "#64FFDA", current == Prefs.THEME_MIDNIGHT);
-        styleThemeButton(btnThemeCrimson, "#140C0E", "#FF6B6B", current == Prefs.THEME_CRIMSON);
+        styleThemeButton(btnThemeDark, "#080C12", "#2DD4BF", current == Prefs.THEME_DARK);
+        styleThemeButton(btnThemeAmoled, "#000000", "#2DD4BF", current == Prefs.THEME_AMOLED);
+        styleThemeButton(btnThemeMidnight, "#06101E", "#64FFDA", current == Prefs.THEME_MIDNIGHT);
+        styleThemeButton(btnThemeCrimson, "#12090C", "#FF6B6B", current == Prefs.THEME_CRIMSON);
+        styleThemeButton(btnThemeEmerald, "#07140F", "#34D399", current == Prefs.THEME_EMERALD);
+        styleThemeButton(btnThemePurple, "#100A1C", "#C084FC", current == Prefs.THEME_PURPLE);
+        styleThemeButton(btnThemeAmber, "#141008", "#FBBF24", current == Prefs.THEME_AMBER);
+        styleThemeButton(btnThemeIce, "#09131A", "#38BDF8", current == Prefs.THEME_ICE);
     }
 
     private void styleThemeButton(Button btn, String fillHex, String accentHex, boolean selected) {

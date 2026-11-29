@@ -20,6 +20,10 @@ public final class Prefs {
     public static final int THEME_AMOLED = 1;
     public static final int THEME_MIDNIGHT = 2;
     public static final int THEME_CRIMSON = 3;
+    public static final int THEME_EMERALD = 4;
+    public static final int THEME_PURPLE = 5;
+    public static final int THEME_AMBER = 6;
+    public static final int THEME_ICE = 7;
 
     private Prefs() {
     }

@@ -1,22 +1,18 @@
-# Android / Gradle
+# Android & Gradle
 android/.gradle/
 android/build/
 android/app/build/
 android/local.properties
-android/.idea/
-*.iml
 *.apk
 *.ap_
-*.aab
+*.dex
 
-# Python
+# Python & Logs
 __pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-
-# OS / Editor
-.DS_Store
-Thumbs.db
-.vscode/
+*.pyc
+pc/*.log
+pc/icons/
+pc/apps.json
+pc/nircmd.exe
+pc/last_cmd_id.txt
+*.img
