@@ -82,8 +82,8 @@ class AppManagerUI:
 
         tk.Button(form, text="Gözat (.exe / .lnk)", command=self.browse_file, bg="#1E2733", fg="#E6EDF3", relief="flat", padx=10, pady=4).grid(row=1, column=4, padx=6)
 
-        btns = tk.Frame(root, bg="#0B1017", padx=16, pady=(0, 14))
-        btns.pack(fill="x")
+        btns = tk.Frame(root, bg="#0B1017", padx=16)
+        btns.pack(fill="x", pady=(0, 14))
         tk.Button(btns, text="+ Ekle ve Kaydet", command=self.add_app, bg="#2DD4BF", fg="#080C12", font=("Segoe UI", 10, "bold"), relief="flat", padx=14, pady=6).pack(side="left")
         tk.Button(btns, text="Seçiliyi Sil", command=self.delete_selected, bg="#EF4444", fg="#FFFFFF", relief="flat", padx=12, pady=6).pack(side="left", padx=10)
         tk.Label(btns, text="Değişiklikler 1 sn içinde tablete yansır.", fg="#7D8A99", bg="#0B1017").pack(side="right")
