@@ -1,60 +1,50 @@
-{
-  "apps": [
-    {
-      "id": "chrome",
-      "name": "Google Chrome",
-      "category": "app",
-      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      "args": []
-    },
-    {
-      "id": "edge",
-      "name": "Microsoft Edge",
-      "category": "app",
-      "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-      "args": []
-    },
-    {
-      "id": "youtube",
-      "name": "YouTube",
-      "category": "app",
-      "path": "https://www.youtube.com",
-      "args": []
-    },
-    {
-      "id": "steam",
-      "name": "Steam",
-      "category": "game",
-      "path": "C:\\Program Files (x86)\\Steam\\steam.exe",
-      "args": []
-    },
-    {
-      "id": "epic",
-      "name": "Epic Games",
-      "category": "game",
-      "path": "C:\\Program Files (x86)\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe",
-      "args": []
-    },
-    {
-      "id": "vlc",
-      "name": "VLC Media Player",
-      "category": "app",
-      "path": "C:\\Program Files\\VideoLAN\\VLC\\vlc.exe",
-      "args": []
-    },
-    {
-      "id": "spotify",
-      "name": "Spotify",
-      "category": "app",
-      "path": "shell:AppsFolder\\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify",
-      "args": []
-    },
-    {
-      "id": "discord",
-      "name": "Discord",
-      "category": "app",
-      "path": "https://discord.com/app",
-      "args": []
-    }
-  ]
-}
+[
+  {
+    "id": "chrome",
+    "name": "Google Chrome",
+    "category": "app",
+    "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  {
+    "id": "edge",
+    "name": "Microsoft Edge",
+    "category": "app",
+    "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "category": "app",
+    "path": "https://www.youtube.com"
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "category": "game",
+    "path": "C:\\Program Files (x86)\\Steam\\steam.exe"
+  },
+  {
+    "id": "epic",
+    "name": "Epic Games",
+    "category": "game",
+    "path": "C:\\Program Files (x86)\\Epic Games\\Launcher\\Portal\\Binaries\\Win64\\EpicGamesLauncher.exe"
+  },
+  {
+    "id": "vlc",
+    "name": "VLC Media Player",
+    "category": "app",
+    "path": "C:\\Program Files\\VideoLAN\\VLC\\vlc.exe"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "category": "app",
+    "path": "shell:AppsFolder\\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "category": "app",
+    "path": "https://discord.com/app"
+  }
+]

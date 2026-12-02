@@ -42,8 +42,8 @@
 ### 1. PC Tarafı (Windows 10/11)
 1. Python 3.10+ kurun.
 2. `pc/kurulum.bat` dosyasını çalıştırın (veya `pip install -r pc/requirements.txt`).
-3. `pc/apps.json` dosyasını kendi oyun ve program yollarınıza göre düzenleyin (`pc/apps.example.json` şablon olarak dahildir).
-4. `pc/baslat.bat` ile başlatın. İlk Wi-Fi bağlantısında Windows Güvenlik Duvarı uyarısı çıkarsa **İzin Ver**'i seçin.
+3. `pc/baslat.bat` ile başlatın. İlk çalıştırmada PC'deki kurulu uygulamalar otomatik taranarak 2. sayfa doldurulur; istediğiniz uygulama/oyunu eklemek veya silmek için **`pc/uygulama_ekle.bat`** arayüzünü açabilirsiniz (`pc/apps.json` otomatik güncellenir).
+4. İlk Wi-Fi bağlantısında Windows Güvenlik Duvarı uyarısı çıkarsa **İzin Ver**'i seçin.
 
 ### 2. Android Tablet Tarafı (API 17+)
 1. `android/` projesini Android Studio veya Gradle (`gradle assembleDebug`) ile derleyip APK'yı tablete kurun.

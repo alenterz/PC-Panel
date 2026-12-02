@@ -226,9 +226,71 @@ def sync_app_icons(force=False):
     _icons_synced_for_serial = _active_serial
 
 
+def _is_valid_app_target(path):
+    """Dosya yolu, URL veya shell:AppsFolder hedefinin geçerli olup olmadığını kontrol eder."""
+    low = path.lower()
+    if low.startswith(("http://", "https://", "shell:")):
+        return True
+    return os.path.exists(path)
+
+
+def _auto_generate_apps_json():
+    """İlk kurulumda apps.json yoksa PC'deki yaygın uygulamaları tarayıp oluşturur."""
+    candidates = [
+        ("chrome", "Google Chrome", "app", r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        ("edge", "Microsoft Edge", "app", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+        ("youtube", "YouTube", "app", "https://www.youtube.com"),
+        ("steam", "Steam", "game", r"C:\Program Files (x86)\Steam\steam.exe"),
+        ("epic", "Epic Games", "game", r"C:\Program Files (x86)\Epic Games\Launcher\Portal\Binaries\Win64\EpicGamesLauncher.exe"),
+        ("vlc", "VLC Media Player", "app", r"C:\Program Files\VideoLAN\VLC\vlc.exe"),
+        ("spotify", "Spotify", "app", r"shell:AppsFolder\SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify"),
+        ("discord", "Discord", "app", "https://discord.com/app"),
+    ]
+    found = []
+    for app_id, name, cat, path in candidates:
+        if _is_valid_app_target(path):
+            found.append({"id": app_id, "name": name, "category": cat, "path": path})
+
+    # Başlat menüsünden ek .lnk kısayolları tara (en fazla toplam 16 öğe)
+    start_dirs = [
+        os.path.join(os.environ.get("APPDATA", ""), r"Microsoft\Windows\Start Menu\Programs"),
+        os.path.join(os.environ.get("ProgramData", ""), r"Microsoft\Windows\Start Menu\Programs"),
+    ]
+    seen_names = {x["name"].lower() for x in found}
+    skip_words = ("uninstall", "kaldır", "readme", "help", "yardım", "update", "setup")
+    for sdir in start_dirs:
+        if not sdir or not os.path.isdir(sdir):
+            continue
+        for root, _, files in os.walk(sdir):
+            for fn in files:
+                if not fn.lower().endswith(".lnk"):
+                    continue
+                base = os.path.splitext(fn)[0].strip()
+                low = base.lower()
+                if not base or low in seen_names or any(w in low for w in skip_words):
+                    continue
+                seen_names.add(low)
+                safe_id = "".join(c if c.isalnum() else "_" for c in low).strip("_")[:24] or f"app_{len(found)}"
+                found.append({"id": safe_id, "name": base, "category": "app", "path": os.path.join(root, fn)})
+                if len(found) >= 16:
+                    break
+            if len(found) >= 16:
+                break
+        if len(found) >= 16:
+            break
+
+    try:
+        with open(APPS_FILE, "w", encoding="utf-8") as f:
+            json.dump(found, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+
 def load_apps_config():
     """apps.json dosyasını yalnızca değiştiğinde okuyup önbelleğe alır."""
     global _apps_mtime, _cached_apps_public, _cached_apps_paths
+    if not os.path.isfile(APPS_FILE):
+        _auto_generate_apps_json()
     if not os.path.isfile(APPS_FILE):
         _cached_apps_public = []
         _cached_apps_paths = {}
@@ -238,8 +300,12 @@ def load_apps_config():
         if mtime == _apps_mtime and _cached_apps_public:
             return
         with open(APPS_FILE, "r", encoding="utf-8") as f:
-            raw_list = json.load(f)
-        if not isinstance(raw_list, list):
+            raw_data = json.load(f)
+        if isinstance(raw_data, dict):
+            raw_list = raw_data.get("apps", [])
+        elif isinstance(raw_data, list):
+            raw_list = raw_data
+        else:
             return
         pub = []
         paths = {}
@@ -250,7 +316,7 @@ def load_apps_config():
             name = str(item.get("name", "")).strip()
             path = str(item.get("path", "")).strip()
             cat = str(item.get("category", "app")).strip() or "app"
-            if app_id and name and path and os.path.exists(path):
+            if app_id and name and path and _is_valid_app_target(path):
                 pub.append({"id": app_id, "name": name, "category": cat})
                 paths[app_id] = path
         _cached_apps_public = pub
@@ -1406,8 +1472,19 @@ class _PanelHttpHandler(BaseHTTPRequestHandler):
             return
         if path.startswith("/icons/") and path.endswith(".png"):
             fname = os.path.basename(path)
-            icon_path = os.path.join(SCRIPT_DIR, "icons", fname)
-            if os.path.isfile(icon_path):
+            app_id = fname[:-4]
+            candidates = [
+                os.path.join(SCRIPT_DIR, "icons", fname),
+                os.path.join(tempfile.gettempdir(), "pcpanel_icons", fname),
+            ]
+            icon_path = next((p for p in candidates if os.path.isfile(p)), "")
+            if not icon_path and app_id in _cached_apps_paths:
+                tmp_dir = os.path.join(tempfile.gettempdir(), "pcpanel_icons")
+                os.makedirs(tmp_dir, exist_ok=True)
+                out_png = os.path.join(tmp_dir, fname)
+                if _extract_icon_png(_cached_apps_paths[app_id], out_png):
+                    icon_path = out_png
+            if icon_path and os.path.isfile(icon_path):
                 try:
                     with open(icon_path, "rb") as f:
                         self._send_bytes(200, "image/png", f.read())
