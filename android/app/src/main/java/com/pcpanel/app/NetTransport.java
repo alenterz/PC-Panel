@@ -31,6 +31,7 @@ public final class NetTransport {
     private static volatile String cachedBaseUrl = null;
     private static volatile long lastDiscoverAttemptMs = 0L;
     private static volatile String lastDownloadedThumbId = "";
+    private static final java.util.Set<String> missingIcons = java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
     private NetTransport() {
     }
@@ -131,6 +132,9 @@ public final class NetTransport {
                 parent.mkdirs();
             }
 
+            // Önce data.json'u hemen yaz ki ikon/kapak indirmeleri veri akışını geciktirmesin
+            boolean dataOk = writeBytesAtomic(jsonBytes, dataTmpFile, dataFile);
+
             // Medya kapağı değiştiyse indir
             String thumbId = obj.optString("media_thumb_id", "");
             if (thumbId.length() > 0 && !thumbId.equals(lastDownloadedThumbId)) {
@@ -144,7 +148,7 @@ public final class NetTransport {
                 }
             }
 
-            // Eksik uygulama ikonlarını indir
+            // Eksik uygulama ikonlarını indir (404 dönenleri tekrar deneme)
             JSONArray apps = obj.optJSONArray("apps");
             if (apps != null && parent != null) {
                 File iconsDir = new File(parent, "icons");
@@ -157,21 +161,23 @@ public final class NetTransport {
                         continue;
                     }
                     String id = item.optString("id", "");
-                    if (id.length() == 0) {
+                    if (id.length() == 0 || missingIcons.contains(id)) {
                         continue;
                     }
                     File iconFile = new File(iconsDir, id + ".png");
                     if (!iconFile.exists()) {
-                        byte[] iconBytes = httpGetBytes(baseUrl + "/icons/" + id + ".png", 1500);
+                        byte[] iconBytes = httpGetBytes(baseUrl + "/icons/" + id + ".png", 1000);
                         if (iconBytes != null && iconBytes.length > 0) {
                             File iconTmp = new File(iconsDir, id + ".png.tmp");
                             writeBytesAtomic(iconBytes, iconTmp, iconFile);
+                        } else {
+                            missingIcons.add(id);
                         }
                     }
                 }
             }
 
-            return writeBytesAtomic(jsonBytes, dataTmpFile, dataFile);
+            return dataOk;
         } catch (Exception e) {
             return false;
         }

@@ -286,6 +286,25 @@ def _auto_generate_apps_json():
         pass
 
 
+_icon_extract_attempted = set()
+
+
+def _preextract_icons_async(paths_dict):
+    """Uygulama ikonlarını arka planda önbelleğe çıkarır (HTTP isteğini bekletmez)."""
+    def _worker():
+        tmp_dir = os.path.join(tempfile.gettempdir(), "pcpanel_icons")
+        os.makedirs(tmp_dir, exist_ok=True)
+        for app_id, path in list(paths_dict.items()):
+            if path.lower().startswith(("http://", "https://")):
+                _icon_extract_attempted.add(app_id)
+                continue
+            out_png = os.path.join(tmp_dir, f"{app_id}.png")
+            if not os.path.isfile(out_png) and app_id not in _icon_extract_attempted:
+                _icon_extract_attempted.add(app_id)
+                _extract_icon_png(path, out_png)
+    threading.Thread(target=_worker, daemon=True).start()
+
+
 def load_apps_config():
     """apps.json dosyasını yalnızca değiştiğinde okuyup önbelleğe alır."""
     global _apps_mtime, _cached_apps_public, _cached_apps_paths
@@ -322,6 +341,7 @@ def load_apps_config():
         _cached_apps_public = pub
         _cached_apps_paths = paths
         _apps_mtime = mtime
+        _preextract_icons_async(paths)
         sync_app_icons(force=True)
     except Exception:
         pass
@@ -393,7 +413,7 @@ def run_shortcut(shortcut_id):
 def launch_registered_app(app_id):
     """Yalnızca apps.json içinde tanımlı olan bir uygulama/oyun kısayolunu başlatır."""
     target = _cached_apps_paths.get(app_id)
-    if not target or not os.path.exists(target):
+    if not target or not _is_valid_app_target(target):
         return False
     try:
         os.startfile(target)
@@ -1472,18 +1492,11 @@ class _PanelHttpHandler(BaseHTTPRequestHandler):
             return
         if path.startswith("/icons/") and path.endswith(".png"):
             fname = os.path.basename(path)
-            app_id = fname[:-4]
             candidates = [
                 os.path.join(SCRIPT_DIR, "icons", fname),
                 os.path.join(tempfile.gettempdir(), "pcpanel_icons", fname),
             ]
             icon_path = next((p for p in candidates if os.path.isfile(p)), "")
-            if not icon_path and app_id in _cached_apps_paths:
-                tmp_dir = os.path.join(tempfile.gettempdir(), "pcpanel_icons")
-                os.makedirs(tmp_dir, exist_ok=True)
-                out_png = os.path.join(tmp_dir, fname)
-                if _extract_icon_png(_cached_apps_paths[app_id], out_png):
-                    icon_path = out_png
             if icon_path and os.path.isfile(icon_path):
                 try:
                     with open(icon_path, "rb") as f:
